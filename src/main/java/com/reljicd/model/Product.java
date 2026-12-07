@@ -1,10 +1,11 @@
+
 package com.reljicd.model;
 
-import org.hibernate.validator.constraints.Length;
-
 import jakarta.persistence.*;
-import jakarta.validation.constraints.*;
-import javax.validation.constraints.Min;
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.Size;
+
 import java.math.BigDecimal;
 
 @Entity
@@ -17,7 +18,7 @@ public class Product {
     private Long id;
 
     @Column(name = "name", nullable = false, unique = true)
-    @Length(min = 3, message = "*Name must have at least 5 characters")
+    @Size(min = 3, message = "*Name must have at least 3 characters")
     private String name;
 
     @Column(name = "description")
@@ -78,11 +79,11 @@ public class Product {
 
         Product product = (Product) o;
 
-        return id.equals(product.id);
+        return id != null && id.equals(product.id);
     }
 
     @Override
     public int hashCode() {
-        return id.hashCode();
+        return id != null ? id.hashCode() : 0;
     }
 }
