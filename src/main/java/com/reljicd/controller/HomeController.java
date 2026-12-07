@@ -1,8 +1,10 @@
+
 package com.reljicd.controller;
 
 import com.reljicd.model.Product;
 import com.reljicd.service.ProductService;
 import com.reljicd.util.Pager;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -28,19 +30,22 @@ public class HomeController {
     @GetMapping("/home")
     public ModelAndView home(@RequestParam("page") Optional<Integer> page) {
 
-        // Evaluate page. If requested parameter is null or less than 0 (to
-        // prevent exception), return initial size. Otherwise, return value of
-        // param. decreased by 1.
-        int evalPage = (page.orElse(0) < 1) ? INITIAL_PAGE : page.get() - 1;
+        int evalPage = (page.orElse(0) < 1)
+                ? INITIAL_PAGE
+                : page.get() - 1;
 
-        Page<Product> products = productService.findAllProductsPageable(PageRequest.of(evalPage, 5)
+        Page<Product> products =
+                productService.findAllProductsPageable(
+                        PageRequest.of(evalPage, 5)
+                );
+
         Pager pager = new Pager(products);
 
         ModelAndView modelAndView = new ModelAndView();
         modelAndView.addObject("products", products);
         modelAndView.addObject("pager", pager);
         modelAndView.setViewName("/home");
+
         return modelAndView;
     }
-
 }
