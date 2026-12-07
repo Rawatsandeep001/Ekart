@@ -2,8 +2,8 @@ package com.reljicd.model;
 
 import org.hibernate.validator.constraints.Length;
 
-import javax.persistence.*;
-import javax.validation.constraints.DecimalMin;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 import javax.validation.constraints.Min;
 import java.math.BigDecimal;
 
