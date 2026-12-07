@@ -3,13 +3,14 @@ package com.reljicd.service.impl;
 
 import com.reljicd.model.User;
 import com.reljicd.service.UserService;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
-import java.util.stream.Collectors;
+import java.util.List;
 
 @Service
 public class CustomUserDetailsService implements UserDetailsService {
@@ -31,18 +32,20 @@ public class CustomUserDetailsService implements UserDetailsService {
                     )
                 );
 
-        return org.springframework.security.core.userdetails.User
-                .withUsername(user.getUsername())
-                .password(user.getPassword())
-                .authorities(
-                    user.getRoles().stream()
-                        .map(role -> new SimpleGrantedAuthority(
-                            role.getRole()
-                        ))
-                        .collect(Collectors.toList())
-                )
-                .disabled(user.getActive() != 1)
-                .build();
+        List<GrantedAuthority> authorities = user.getRoles()
+                .stream()
+                .map(role -> new SimpleGrantedAuthority(role.getRole()))
+                .map(authority -> (GrantedAuthority) authority)
+                .toList();
+
+        return new org.springframework.security.core.userdetails.User(
+                user.getUsername(),
+                user.getPassword(),
+                user.getActive() == 1,
+                true,
+                true,
+                true,
+                authorities
+        );
     }
 }
-
